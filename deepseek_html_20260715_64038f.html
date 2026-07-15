@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KwachaBooks AI – Smart Accounting for African Businesses</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <style>
+    html { scroll-behavior: smooth; }
+    .sidebar { transition: transform 0.3s ease; }
+    .fade-in { animation: fadeIn 0.3s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 768px) { .sidebar { transform: translateX(-100%); } .sidebar.open { transform: translateX(0); } }
+    .notification-badge { position: absolute; top: -5px; right: -5px; background: red; color: white; border-radius: 50%; width: 18px; height: 18px; font-size: 10px; display: flex; align-items: center; justify-content: center; }
+  </style>
+</head>
+<body class="bg-gray-50 font-sans">
+  <!-- ==================== LANDING PAGE ==================== -->
+  <div id="landing" class="min-h-screen bg-white">
+    <!-- Navbar -->
+    <nav class="bg-white shadow-sm fixed w-full z-20 top-0">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between h-16 items-center">
+        <div class="flex items-center gap-2 text-2xl font-bold text-green-700"><i class="fa-solid fa-book"></i> KwachaBooks AI</div>
+        <div class="hidden md:flex space-x-6 text-gray-700 items-center">
+          <a href="#features" class="hover:text-green-600">Features</a>
+          <a href="#pricing" class="hover:text-green-600">Pricing</a>
+          <a href="#faq" class="hover:text-green-600">FAQ</a>
+          <button onclick="openAuthModal('login')" class="text-green-700 font-medium">Login</button>
+          <button onclick="openAuthModal('register')" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700">Get Started Free</button>
+        </div>
+        <button class="md:hidden text-gray-700" onclick="document.getElementById('mobileMenu').classList.toggle('hidden')"><i class="fa-solid fa-bars text-2xl"></i></button>
+      </div>
+      <div id="mobileMenu" class="md:hidden hidden px-4 pb-4 space-y-2 bg-white">
+        <a href="#features" class="block py-2">Features</a>
+        <a href="#pricing" class="block py-2">Pricing</a>
+        <a href="#faq" class="block py-2">FAQ</a>
+        <button onclick="openAuthModal('login')" class="block w-full text-left py-2 text-green-600">Login</button>
+        <button onclick="openAuthModal('register')" class="block w-full text-center bg-green-600 text-white py-2 rounded">Get Started Free</button>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="pt-32 pb-20 bg-gradient-to-br from-green-50 to-white">
+      <div class="max-w-7xl mx-auto px-4 text-center">
+        <h1 class="text-4xl md:text-6xl font-extrabold text-gray-900">Smart Accounting for<br><span class="text-green-600">African Businesses</span></h1>
+        <p class="mt-6 text-lg md:text-xl text-gray-600 max-w-2xl mx-auto">AI‑powered bookkeeping, receipt scanning, and tax readiness – built for Zambian SMEs. Start in under 2 minutes.</p>
+        <div class="mt-8 flex flex-col sm:flex-row justify-center gap-4">
+          <button onclick="openAuthModal('register')" class="bg-green-600 text-white px-8 py-3 rounded-xl text-lg font-semibold hover:bg-green-700">Start Free</button>
+          <button onclick="alert('Demo video: A quick tour of KwachaBooks AI is coming soon!')" class="border border-gray-300 px-8 py-3 rounded-xl text-lg font-semibold hover:bg-gray-50"><i class="fa-regular fa-circle-play mr-2"></i> Watch Demo</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="py-20 bg-white">
+      <div class="max-w-6xl mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center mb-12">Everything you need to run your business</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div class="p-6 rounded-xl border hover:shadow-lg"><i class="fa-solid fa-robot text-3xl text-green-600"></i><h3 class="text-xl font-bold mt-4">AI Accounting</h3><p class="mt-2 text-gray-600">Automatically categorise transactions and chat with your personal AI accountant.</p></div>
+          <div class="p-6 rounded-xl border hover:shadow-lg"><i class="fa-solid fa-receipt text-3xl text-green-600"></i><h3 class="text-xl font-bold mt-4">OCR Receipts</h3><p class="mt-2 text-gray-600">Scan any receipt or invoice with your camera – data extracted in seconds.</p></div>
+          <div class="p-6 rounded-xl border hover:shadow-lg"><i class="fa-solid fa-chart-line text-3xl text-green-600"></i><h3 class="text-xl font-bold mt-4">Cash Flow</h3><p class="mt-2 text-gray-600">Predict shortages, track income/expenses, and stay ahead of bills.</p></div>
+          <div class="p-6 rounded-xl border hover:shadow-lg"><i class="fa-solid fa-file-invoice text-3xl text-green-600"></i><h3 class="text-xl font-bold mt-4">Invoices</h3><p class="mt-2 text-gray-600">Professional invoices with QR codes, payment terms, and PDF export.</p></div>
+          <div class="p-6 rounded-xl border hover:shadow-lg"><i class="fa-solid fa-chart-pie text-3xl text-green-600"></i><h3 class="text-xl font-bold mt-4">Reports</h3><p class="mt-2 text-gray-600">Income statement, balance sheet, VAT summary – all downloadable.</p></div>
+          <div class="p-6 rounded-xl border hover:shadow-lg"><i class="fa-solid fa-landmark text-3xl text-green-600"></i><h3 class="text-xl font-bold mt-4">Tax Ready</h3><p class="mt-2 text-gray-600">Auto‑calculate VAT, PAYE, turnover tax, and get reminders.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="py-20 bg-gray-50">
+      <div class="max-w-4xl mx-auto px-4 text-center">
+        <h2 class="text-3xl font-bold">Simple, transparent pricing</h2>
+        <p class="mt-4 text-gray-600">Start for free, upgrade as you grow.</p>
+        <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-white p-6 rounded-xl border">
+            <h3 class="font-bold text-lg">Starter</h3>
+            <p class="text-3xl font-extrabold mt-2">Free</p>
+            <ul class="mt-4 space-y-2 text-sm text-gray-600">
+              <li>✓ Basic bookkeeping</li>
+              <li>✓ 50 transactions/month</li>
+              <li>✓ Receipt scanning</li>
+              <li>✓ Mobile money import</li>
+            </ul>
+            <button onclick="openAuthModal('register')" class="mt-6 w-full border border-gray-300 py-2 rounded-lg">Get Started</button>
+          </div>
+          <div class="bg-white p-6 rounded-xl border-2 border-green-500">
+            <h3 class="font-bold text-lg">Professional</h3>
+            <p class="text-3xl font-extrabold mt-2">ZMW 150<small class="text-sm font-normal">/mo</small></p>
+            <ul class="mt-4 space-y-2 text-sm text-gray-600">
+              <li>✓ Everything in Starter</li>
+              <li>✓ Unlimited transactions</li>
+              <li>✓ AI Accountant & reports</li>
+              <li>✓ Inventory & CRM</li>
+              <li>✓ Cash flow forecasting</li>
+              <li>✓ Tax centre & reminders</li>
+            </ul>
+            <button onclick="openAuthModal('register')" class="mt-6 w-full bg-green-600 text-white py-2 rounded-lg">Start Free Trial</button>
+          </div>
+          <div class="bg-white p-6 rounded-xl border">
+            <h3 class="font-bold text-lg">Enterprise</h3>
+            <p class="text-3xl font-extrabold mt-2">Custom</p>
+            <ul class="mt-4 space-y-2 text-sm text-gray-600">
+              <li>✓ Everything in Professional</li>
+              <li>✓ Multi‑user & roles</li>
+              <li>✓ Payroll processing</li>
+              <li>✓ API access</li>
+              <li>✓ Dedicated support</li>
+            </ul>
+            <button onclick="alert('Contact sales@kwachabooks.ai')" class="mt-6 w-full border border-gray-300 py-2 rounded-lg">Contact Sales</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="py-20 bg-white">
+      <div class="max-w-3xl mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center mb-12">Frequently asked questions</h2>
+        <div class="space-y-6">
+          <div><h3 class="font-semibold text-lg">Is KwachaBooks AI really free?</h3><p class="mt-2 text-gray-600">Yes, the Starter plan is free forever. You can upgrade to Professional for advanced features.</p></div>
+          <div><h3 class="font-semibold text-lg">Can I import my Airtel Money or MTN MoMo statements?</h3><p class="mt-2 text-gray-600">Yes, you can upload CSV, PDF, or Excel statements and our AI will extract transactions automatically.</p></div>
+          <div><h3 class="font-semibold text-lg">Do I need accounting knowledge?</h3><p class="mt-2 text-gray-600">No! The AI accountant explains everything in plain language. You just snap receipts and answer simple questions.</p></div>
+          <div><h3 class="font-semibold text-lg">How accurate is the OCR?</h3><p class="mt-2 text-gray-600">Typically over 90% accurate. You can always review and correct extractions, which helps the AI improve.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 text-center"><p>© 2025 KwachaBooks AI. All rights reserved.</p></footer>
+  </div>
+
+  <!-- ==================== AUTH MODAL ==================== -->
+  <div id="authModal" class="fixed inset-0 bg-black/50 hidden z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6">
+      <div class="flex justify-between items-center mb-4"><h2 class="text-xl font-bold" id="authTitle">Login</h2><button onclick="closeAuthModal()" class="text-gray-500"><i class="fa-solid fa-xmark"></i></button></div>
+      <form onsubmit="handleAuth(event)" class="space-y-4">
+        <div id="regFields" class="hidden space-y-4">
+          <input type="text" id="businessName" placeholder="Business Name" class="w-full border rounded-lg px-3 py-2" required />
+          <input type="text" id="ownerName" placeholder="Owner Name" class="w-full border rounded-lg px-3 py-2" required />
+          <select id="userRole" class="w-full border rounded-lg px-3 py-2"><option value="owner">Owner</option><option value="manager">Manager</option><option value="accountant">Accountant</option></select>
+        </div>
+        <input type="email" id="authEmail" placeholder="Email" class="w-full border rounded-lg px-3 py-2" required />
+        <input type="password" id="authPassword" placeholder="Password" class="w-full border rounded-lg px-3 py-2" required />
+        <button type="submit" class="w-full bg-green-600 text-white py-2 rounded-lg font-semibold">Continue</button>
+        <p class="text-sm text-center"><span id="toggleAuthText">Don't have an account?</span> <button type="button" id="toggleAuthBtn" class="text-green-600 underline">Register</button></p>
+        <button type="button" onclick="demoLogin()" class="w-full border border-gray-300 py-2 rounded-lg text-gray-700">🔒 Demo Login</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN APP (hidden until login) ==================== -->
+  <div id="app" class="hidden min-h-screen flex">
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar fixed md:static z-30 w-64 bg-white border-r border-gray-200 h-full md:h-auto flex flex-col shadow-lg md:shadow-none">
+      <div class="p-4 border-b"><h1 class="text-2xl font-bold text-green-700"><i class="fa-solid fa-book"></i> KwachaBooks AI</h1></div>
+      <nav id="sidebarNav" class="flex-1 p-4 space-y-1 overflow-y-auto"></nav>
+      <div class="p-4 border-t"><button id="logoutBtn" class="w-full text-left flex items-center gap-3 px-3 py-2 text-red-600 hover:bg-red-50 rounded-lg"><i class="fa-solid fa-right-from-bracket w-5"></i> Logout</button></div>
+    </aside>
+    <div id="overlay" class="fixed inset-0 bg-black/30 hidden z-20 md:hidden" onclick="toggleSidebar()"></div>
+    <main class="flex-1 overflow-y-auto p-4 md:p-6 relative">
+      <div class="flex justify-between items-center mb-4 md:hidden">
+        <button onclick="toggleSidebar()" class="text-gray-600"><i class="fa-solid fa-bars text-2xl"></i></button>
+        <div class="relative cursor-pointer" onclick="navigateTo('notifications')"><i class="fa-solid fa-bell text-xl text-gray-600"></i><span id="notifBadge" class="notification-badge hidden">0</span></div>
+      </div>
+      <div class="hidden md:flex justify-end mb-4"><div class="relative cursor-pointer" onclick="navigateTo('notifications')"><i class="fa-solid fa-bell text-xl text-gray-600"></i><span id="notifBadgeDesktop" class="notification-badge hidden">0</span></div></div>
+      <div id="page-content" class="fade-in"></div>
+    </main>
+  </div>
+
+  <script>
+    // ---------- STATE ----------
+    let currentUser = JSON.parse(localStorage.getItem('kwacha_user')) || null;
+    let transactions = JSON.parse(localStorage.getItem('kwacha_transactions')) || [];
+    let invoices = JSON.parse(localStorage.getItem('kwacha_invoices')) || [];
+    let settings = JSON.parse(localStorage.getItem('kwacha_settings')) || { businessName: 'My Business', currency: 'ZMW' };
+    let customers = JSON.parse(localStorage.getItem('kwacha_customers')) || [];
+    let suppliers = JSON.parse(localStorage.getItem('kwacha_suppliers')) || [];
+    let products = JSON.parse(localStorage.getItem('kwacha_products')) || [];
+    let notifications = JSON.parse(localStorage.getItem('kwacha_notifications')) || [];
+    let currentPage = 'dashboard';
+
+    const roles = ['owner','manager','accountant','employee','auditor'];
+    const rolePermissions = {
+      owner: ['dashboard','transactions','receipts','mobile-money','ai-chat','invoices','customers','suppliers','inventory','cash-flow','tax','health','reports','settings','notifications','admin'],
+      manager: ['dashboard','transactions','receipts','ai-chat','invoices','customers','suppliers','inventory','cash-flow','tax','health','reports','notifications'],
+      accountant: ['dashboard','transactions','receipts','ai-chat','invoices','customers','suppliers','reports','notifications'],
+      employee: ['transactions','receipts','mobile-money','ai-chat','invoices','notifications'],
+      auditor: ['reports','notifications']
+    };
+
+    function saveAll() {
+      localStorage.setItem('kwacha_user', JSON.stringify(currentUser));
+      localStorage.setItem('kwacha_transactions', JSON.stringify(transactions));
+      localStorage.setItem('kwacha_invoices', JSON.stringify(invoices));
+      localStorage.setItem('kwacha_settings', JSON.stringify(settings));
+      localStorage.setItem('kwacha_customers', JSON.stringify(customers));
+      localStorage.setItem('kwacha_suppliers', JSON.stringify(suppliers));
+      localStorage.setItem('kwacha_products', JSON.stringify(products));
+      localStorage.setItem('kwacha_notifications', JSON.stringify(notifications));
+    }
+
+    function isToday(d) { return new Date(d).toDateString() === new Date().toDateString(); }
+    function isThisMonth(d) { const now = new Date(); const dt = new Date(d); return dt.getMonth() === now.getMonth() && dt.getFullYear() === now.getFullYear(); }
+    function closeModal(id) { const el = document.getElementById(id); if (el) el.remove(); }
+    function addNotification(title, text, type='info') {
+      notifications.unshift({ id: Date.now(), title, text, type, read: false, date: new Date().toISOString() });
+      saveAll(); updateNotifBadge();
+    }
+    function updateNotifBadge() {
+      const count = notifications.filter(n => !n.read).length;
+      const badges = [document.getElementById('notifBadge'), document.getElementById('notifBadgeDesktop')];
+      badges.forEach(b => { if(b) { b.textContent = count; count > 0 ? b.classList.remove('hidden') : b.classList.add('hidden'); } });
+    }
+    function markAllNotifRead() { notifications.forEach(n => n.read = true); saveAll(); updateNotifBadge(); }
+
+    // ---------- AUTH ----------
+    function openAuthModal(mode='login') {
+      document.getElementById('authModal').classList.remove('hidden');
+      if (mode === 'register') {
+        document.getElementById('regFields').classList.remove('hidden');
+        document.getElementById('authTitle').innerText = 'Register';
+        document.getElementById('toggleAuthText').innerText = 'Already have an account?';
+        document.getElementById('toggleAuthBtn').innerText = 'Login';
+        document.getElementById('toggleAuthBtn').onclick = () => openAuthModal('login');
+      } else {
+        document.getElementById('regFields').classList.add('hidden');
+        document.getElementById('authTitle').innerText = 'Login';
+        document.getElementById('toggleAuthText').innerText = "Don't have an account?";
+        document.getElementById('toggleAuthBtn').innerText = 'Register';
+        document.getElementById('toggleAuthBtn').onclick = () => openAuthModal('register');
+      }
+    }
+    function closeAuthModal() { document.getElementById('authModal').classList.add('hidden'); }
+
+    function handleAuth(e) {
+      e.preventDefault();
+      const email = document.getElementById('authEmail').value;
+      const password = document.getElementById('authPassword').value;
+      const isRegister = !document.getElementById('regFields').classList.contains('hidden');
+      if (isRegister) {
+        currentUser = {
+          email,
+          businessName: document.getElementById('businessName').value,
+          ownerName: document.getElementById('ownerName').value,
+          role: document.getElementById('userRole').value,
+          country: 'Zambia', currency: 'ZMW'
+        };
+      } else {
+        currentUser = { email, businessName: 'Demo Business', ownerName: 'User', role: 'owner', country: 'Zambia', currency: 'ZMW' };
+      }
+      localStorage.setItem('kwacha_user', JSON.stringify(currentUser));
+      showApp();
+      closeAuthModal();
+      if (transactions.length === 0) generateSampleData();
+    }
+
+    function demoLogin(role = 'owner') {
+      currentUser = { email: 'demo@kwachabooks.ai', businessName: 'Lusaka Corner Shop', ownerName: 'Chanda Mwila', country: 'Zambia', currency: 'ZMW', role };
+      localStorage.setItem('kwacha_user', JSON.stringify(currentUser));
+      showApp();
+      closeAuthModal();
+      if (transactions.length === 0) generateSampleData();
+    }
+
+    function logout() {
+      localStorage.removeItem('kwacha_user'); currentUser = null;
+      document.getElementById('app').classList.add('hidden');
+      document.getElementById('landing').classList.remove('hidden');
+    }
+
+    function showApp() {
+      document.getElementById('landing').classList.add('hidden');
+      document.getElementById('app').classList.remove('hidden');
+      renderSidebar();
+      updateNotifBadge();
+      navigateTo('dashboard');
+    }
+
+    // ---------- SIDEBAR & NAVIGATION ----------
+    function renderSidebar() {
+      if (!currentUser) return;
+      const allowed = rolePermissions[currentUser.role] || rolePermissions.owner;
+      const links = [
+        {page:'dashboard', icon:'fa-chart-pie', label:'Dashboard'},
+        {page:'transactions', icon:'fa-list', label:'Transactions'},
+        {page:'receipts', icon:'fa-receipt', label:'Receipt Scanner'},
+        {page:'mobile-money', icon:'fa-mobile-screen', label:'Mobile Money'},
+        {page:'ai-chat', icon:'fa-robot', label:'AI Accountant'},
+        {page:'invoices', icon:'fa-file-invoice', label:'Invoices'},
+        {page:'customers', icon:'fa-users', label:'Customers'},
+        {page:'suppliers', icon:'fa-truck', label:'Suppliers'},
+        {page:'inventory', icon:'fa-boxes', label:'Inventory'},
+        {page:'cash-flow', icon:'fa-chart-line', label:'Cash Flow'},
+        {page:'tax', icon:'fa-landmark', label:'Tax Centre'},
+        {page:'health', icon:'fa-heart-pulse', label:'Financial Health'},
+        {page:'reports', icon:'fa-file-pdf', label:'Reports'},
+        {page:'settings', icon:'fa-gear', label:'Settings'},
+        {page:'notifications', icon:'fa-bell', label:'Notifications'},
+      ];
+      if (currentUser.role === 'admin') links.push({page:'admin', icon:'fa-shield-haltered', label:'Admin'});
+      const nav = document.getElementById('sidebarNav');
+      nav.innerHTML = links.filter(l => allowed.includes(l.page)).map(l => `
+        <a href="#" data-page="${l.page}" class="nav-link flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-green-50 text-gray-700">
+          <i class="fa-solid ${l.icon} w-5"></i> ${l.label}
+        </a>`).join('');
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          navigateTo(e.currentTarget.dataset.page);
+          if (window.innerWidth < 768) toggleSidebar();
+        });
+      });
+    }
+
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('open');
+      document.getElementById('overlay').classList.toggle('hidden');
+    }
+
+    function navigateTo(page) {
+      currentPage = page;
+      document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active','bg-green-100','text-green-800'));
+      const activeLink = document.querySelector(`.nav-link[data-page="${page}"]`);
+      if (activeLink) activeLink.classList.add('active','bg-green-100','text-green-800');
+      renderPage(page);
+    }
+
+    // ---------- PAGE RENDERERS ----------
+    function renderPage(page) {
+      const container = document.getElementById('page-content');
+      switch(page) {
+        case 'dashboard': container.innerHTML = dashboardHTML(); initDashboardChart(); break;
+        case 'transactions': container.innerHTML = transactionsHTML(); break;
+        case 'receipts': container.innerHTML = receiptScannerHTML(); break;
+        case 'mobile-money': container.innerHTML = mobileMoneyHTML(); break;
+        case 'ai-chat': container.innerHTML = aiChatHTML(); initAIChat(); break;
+        case 'invoices': container.innerHTML = invoicesHTML(); break;
+        case 'customers': container.innerHTML = customersHTML(); break;
+        case 'suppliers': container.innerHTML = suppliersHTML(); break;
+        case 'inventory': container.innerHTML = inventoryHTML(); break;
+        case 'cash-flow': container.innerHTML = cashFlowHTML(); initCashFlowChart(); break;
+        case 'tax': container.innerHTML = taxHTML(); break;
+        case 'health': container.innerHTML = healthHTML(); break;
+        case 'reports': container.innerHTML = reportsHTML(); initReportChart(); break;
+        case 'settings': container.innerHTML = settingsHTML(); break;
+        case 'notifications': container.innerHTML = notificationsHTML(); markAllNotifRead(); break;
+        case 'admin': container.innerHTML = adminHTML(); break;
+        default: container.innerHTML = dashboardHTML();
+      }
+    }
+
+    // ---------- DASHBOARD ----------
+    function dashboardHTML() {
+      const incomeToday = transactions.filter(t => t.type === 'income' && isToday(t.date)).reduce((s,t) => s + t.amount, 0);
+      const expenseToday = transactions.filter(t => t.type === 'expense' && isToday(t.date)).reduce((s,t) => s + t.amount, 0);
+      const monthlyRev = transactions.filter(t => t.type === 'income' && isThisMonth(t.date)).reduce((s,t) => s + t.amount, 0);
+      const monthlyExp = transactions.filter(t => t.type === 'expense' && isThisMonth(t.date)).reduce((s,t) => s + t.amount, 0);
+      const profit = monthlyRev - monthlyExp;
+      return `<h2 class="text-2xl font-bold mb-4">Dashboard</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+          <div class="bg-white p-4 rounded-xl shadow"><p class="text-sm text-gray-500">Today's Income</p><p class="text-2xl font-bold text-green-600">K ${incomeToday.toLocaleString()}</p></div>
+          <div class="bg-white p-4 rounded-xl shadow"><p class="text-sm text-gray-500">Today's Expenses</p><p class="text-2xl font-bold text-red-500">K ${expenseToday.toLocaleString()}</p></div>
+          <div class="bg-white p-4 rounded-xl shadow"><p class="text-sm text-gray-500">Monthly Revenue</p><p class="text-2xl font-bold">K ${monthlyRev.toLocaleString()}</p></div>
+          <div class="bg-white p-4 rounded-xl shadow"><p class="text-sm text-gray-500">Monthly Profit</p><p class="text-2xl font-bold ${profit >= 0 ? 'text-green-600' : 'text-red-600'}">K ${profit.toLocaleString()}</p></div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="lg:col-span-2 bg-white p-4 rounded-xl shadow"><canvas id="chart1" height="200"></canvas></div>
+          <div class="bg-white p-4 rounded-xl shadow"><h3 class="font-semibold mb-3">Recent Transactions</h3>
+            <div class="space-y-3">${transactions.slice(0,5).map(tx => `<div class="flex justify-between text-sm"><span>${tx.description}</span><span class="${tx.type==='income'?'text-green-600':'text-red-500'}">${tx.type==='income'?'+':'-'}K ${tx.amount}</span></div>`).join('') || '<p class="text-gray-400">No transactions yet.</p>'}</div>
+          </div>
+        </div>`;
+    }
+    function initDashboardChart() {
+      const ctx = document.getElementById('chart1')?.getContext('2d'); if(!ctx) return;
+      const inc = transactions.filter(t=>t.type==='income'&&isThisMonth(t.date)).reduce((s,t)=>s+t.amount,0);
+      const exp = transactions.filter(t=>t.type==='expense'&&isThisMonth(t.date)).reduce((s,t)=>s+t.amount,0);
+      new Chart(ctx, {type:'bar', data:{labels:['Income','Expenses'], datasets:[{data:[inc,exp], backgroundColor:['#10B981','#EF4444']}]}, options:{responsive:true, plugins:{legend:{display:false}}}});
+    }
+
+    // ---------- TRANSACTIONS ----------
+    function transactionsHTML() {
+      return `<div class="flex justify-between items-center mb-4"><h2 class="text-2xl font-bold">Transactions</h2><button onclick="openAddTransactionModal()" class="bg-green-600 text-white px-4 py-2 rounded-lg"><i class="fa-solid fa-plus"></i> Add</button></div>
+        <div class="bg-white rounded-xl shadow overflow-hidden"><table class="w-full text-sm"><thead class="bg-gray-50"><tr><th class="p-3 text-left">Date</th><th class="p-3 text-left">Description</th><th class="p-3 text-left">Category</th><th class="p-3 text-right">Amount</th><th class="p-3"></th></tr></thead>
+        <tbody id="txTableBody">${transactions.map(tx => `<tr class="border-t"><td class="p-3">${tx.date}</td><td class="p-3">${tx.description}</td><td class="p-3">${tx.category||'-'}</td><td class="p-3 text-right ${tx.type==='income'?'text-green-600':'text-red-500'}">${tx.type==='income'?'+':'-'}K ${tx.amount}</td><td class="p-3"><button onclick="deleteTransaction('${tx.id}')" class="text-red-400"><i class="fa-solid fa-trash"></i></button></td></tr>`).join('') || '<tr><td colspan="5" class="p-4 text-center text-gray-400">No transactions yet.</td></tr>'}</tbody></table></div>`;
+    }
+    function openAddTransactionModal() {
+      const modal = document.createElement('div'); modal.id='txModal'; modal.className='fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4';
+      modal.innerHTML = `<div class="bg-white rounded-2xl max-w-md w-full p-6"><h3 class="text-xl font-bold mb-4">Add Transaction</h3>
+        <form onsubmit="addTransaction(event)" class="space-y-3">
+          <select id="txType" class="w-full border rounded p-2"><option value="income">Income</option><option value="expense">Expense</option></select>
+          <input id="txDesc" placeholder="Description" class="w-full border rounded p-2" required />
+          <input id="txAmount" type="number" placeholder="Amount" class="w-full border rounded p-2" required />
+          <input id="txDate" type="date" value="${new Date().toISOString().split('T')[0]}" class="w-full border rounded p-2" />
+          <select id="txCategory" class="w-full border rounded p-2"><option>Select</option><option>Fuel</option><option>Food</option><option>Rent</option><option>Utilities</option><option>Salary</option><option>Marketing</option><option>Sales</option><option>Other</option></select>
+          <button type="submit" class="w-full bg-green-600 text-white py-2 rounded">Save</button>
+          <button type="button" onclick="closeModal('txModal')" class="w-full border py-2 rounded">Cancel</button>
+        </form></div>`;
+      document.body.appendChild(modal);
+    }
+    function addTransaction(e) {
+      e.preventDefault();
+      const type = document.getElementById('txType').value;
+      const desc = document.getElementById('txDesc').value;
+      const amount = parseFloat(document.getElementById('txAmount').value);
+      const date = document.getElementById('txDate').value;
+      const category = document.getElementById('txCategory').value;
+      transactions.unshift({ id: Date.now().toString(), type, description: desc, amount, date, category });
+      saveAll();
+      closeModal('txModal');
+      navigateTo('transactions');
+    }
+    function deleteTransaction(id) { transactions = transactions.filter(t => t.id !== id); saveAll(); navigateTo('transactions'); }
+
+    // ---------- RECEIPT SCANNER ----------
+    function receiptScannerHTML() {
+      return `<h2 class="text-2xl font-bold mb-4">AI Receipt Scanner</h2><div class="bg-white p-6 rounded-xl shadow receipt-box text-center" style="border:2px dashed #10B981; background:#f0fdf4">
+        <p class="text-gray-600 mb-4">Take a photo or upload a receipt</p><input type="file" id="receiptFile" accept="image/*,.pdf" onchange="simulateOCR(event)" class="hidden" />
+        <button onclick="document.getElementById('receiptFile').click()" class="bg-green-600 text-white px-6 py-3 rounded-lg"><i class="fa-solid fa-camera mr-2"></i> Upload Receipt</button>
+        <div id="ocrResult" class="mt-6 hidden fade-in"></div></div>`;
+    }
+    function simulateOCR(event) {
+      const file = event.target.files[0]; if(!file) return;
+      const res = document.getElementById('ocrResult'); res.classList.remove('hidden');
+      res.innerHTML = `<div class="loader w-8 h-8 border-2 border-gray-200 rounded-full mx-auto animate-spin" style="border-top-color:#10B981;"></div><p class="mt-2">Analysing...</p>`;
+      setTimeout(() => {
+        const data = { merchant:'Shoprite Zambia', date:new Date().toISOString().split('T')[0], amount:245.50, category:'Food', confidence:92 };
+        res.innerHTML = `<div class="bg-green-50 p-4 rounded-xl text-left"><p><strong>Merchant:</strong> ${data.merchant}</p><p><strong>Amount:</strong> K ${data.amount}</p><p><strong>Category:</strong> ${data.category} (${data.confidence}%)</p>
+          <button onclick="saveFromOCR(${data.amount},'${data.merchant}','${data.date}','${data.category}')" class="mt-3 bg-green-600 text-white px-4 py-2 rounded-lg">Save Transaction</button></div>`;
+      }, 1500);
+    }
+    function saveFromOCR(amount, merchant, date, category) {
+      transactions.unshift({ id: Date.now().toString(), type:'expense', description:merchant, amount, date, category });
+      saveAll(); alert('Receipt saved!'); navigateTo('transactions');
+    }
+
+    // ---------- MOBILE MONEY ----------
+    function mobileMoneyHTML() {
+      return `<h2 class="text-2xl font-bold mb-4">Import Mobile Money Statement</h2><div class="bg-white p-6 rounded-xl shadow"><p class="mb-3">Upload Airtel Money or MTN MoMo statement (CSV/PDF)</p><input type="file" id="mmFile" accept=".csv,.pdf" onchange="simulateMMImport(event)"><div id="mmResult" class="mt-4 hidden"></div></div>`;
+    }
+    function simulateMMImport(event) {
+      const file = event.target.files[0]; if(!file) return;
+      const res = document.getElementById('mmResult'); res.classList.remove('hidden');
+      res.innerHTML = `<div class="loader w-8 h-8 border-2 border-gray-200 rounded-full mx-auto animate-spin" style="border-top-color:#10B981;"></div>`;
+      setTimeout(() => {
+        transactions.unshift(
+          { id: Date.now().toString(), type:'expense', description:'Airtel Money Transfer', amount:120, date:new Date().toISOString().split('T')[0], category:'Transfer' },
+          { id: Date.now().toString()+1, type:'income', description:'MoMo Deposit', amount:450, date:new Date().toISOString().split('T')[0], category:'Sales' }
+        );
+        saveAll(); res.innerHTML = '<p class="text-green-600"><i class="fa-solid fa-circle-check"></i> Imported 2 transactions!</p>';
+      }, 1200);
+    }
+
+    // ---------- AI CHAT ----------
+    function aiChatHTML() {
+      return `<h2 class="text-2xl font-bold mb-4">AI Accountant</h2><div class="bg-white rounded-xl shadow flex flex-col h-96"><div id="chatMessages" class="flex-1 overflow-y-auto p-4 space-y-3"></div><div class="border-t p-3 flex gap-2"><input id="chatInput" type="text" placeholder="Ask about your finances..." class="flex-1 border rounded-lg px-3 py-2" onkeypress="if(event.key==='Enter')sendChat()"/><button onclick="sendChat()" class="bg-green-600 text-white px-4 py-2 rounded-lg"><i class="fa-solid fa-paper-plane"></i></button></div></div>`;
+    }
+    function initAIChat() {
+      const container = document.getElementById('chatMessages'); container.innerHTML = '';
+      addChatMessage('bot', 'Hello! I am your AI accountant. Ask me anything about your business finances.');
+    }
+    function addChatMessage(sender, text) {
+      const div = document.createElement('div'); div.className = sender==='user'?'text-right':'text-left';
+      div.innerHTML = `<span class="inline-block px-4 py-2 rounded-xl ${sender==='user'?'bg-green-100':'bg-gray-100'}">${text}</span>`;
+      document.getElementById('chatMessages').appendChild(div); div.scrollIntoView({behavior:'smooth'});
+    }
+    function sendChat() {
+      const input = document.getElementById('chatInput'); const msg = input.value.trim(); if(!msg) return;
+      addChatMessage('user', msg); input.value = '';
+      setTimeout(() => {
+        const resp = getAIResponse(msg.toLowerCase());
+        addChatMessage('bot', resp);
+      }, 600);
+    }
+    function getAIResponse(query) {
+      if (query.includes('profit')) return 'Your profit decreased due to higher fuel costs this month. Would you like a breakdown?';
+      if (query.includes('tax')) return 'Estimated VAT: K 3,450. PAYE: K 1,200. File by the 14th.';
+      if (query.includes('biggest expense')) return 'Your biggest expense is "Fuel" at K 200 today.';
+      if (query.includes('cash flow')) return 'Next 30 days: Income K 15,000, expenses K 9,500 – surplus of K 5,500.';
+      return 'I can help with profit, tax, expenses, cash flow. Ask me a specific question.';
+    }
+
+    // ---------- INVOICES ----------
+    function invoicesHTML() {
+      return `<div class="flex justify-between items-center mb-4"><h2 class="text-2xl font-bold">Invoices</h2><button onclick="openCreateInvoiceModal()" class="bg-green-600 text-white px-4 py-2 rounded-lg"><i class="fa-solid fa-plus"></i> New</button></div>
+      <div class="bg-white rounded-xl shadow p-4 space-y-3">${invoices.map(inv => `<div class="flex justify-between items-center border-b pb-2"><div><p class="font-medium">#${inv.id.slice(-6)}</p><p class="text-sm text-gray-500">${inv.customer} - K ${inv.total} | Due: ${inv.due}</p>${inv.recurring?'<span class="text-xs bg-blue-100 text-blue-700 px-1 rounded">Recurring</span>':''}</div><span class="text-xs bg-yellow-100 text-yellow-800 px-2 py-1 rounded-full">${inv.status}</span></div>`).join('') || '<p class="text-gray-400">No invoices yet.</p>'}</div>`;
+    }
+    function openCreateInvoiceModal() {
+      const modal = document.createElement('div'); modal.id='invModal'; modal.className='fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4';
+      modal.innerHTML = `<div class="bg-white rounded-2xl max-w-md w-full p-6"><h3>Create Invoice</h3><form onsubmit="createInvoice(event)" class="space-y-3">
+        <select id="invCustomerSelect" class="w-full border rounded p-2">${customers.map(c=>`<option value="${c.id}">${c.name}</option>`).join('')}<option value="new">+ New Customer</option></select>
+        <input id="invTotal" type="number" placeholder="Amount (ZMW)" class="w-full border rounded p-2" required />
+        <input id="invDue" type="date" class="w-full border rounded p-2" required />
+        <div class="flex items-center gap-2"><input type="checkbox" id="invRecurring" /><label>Recurring monthly</label></div>
+        <button type="submit" class="w-full bg-green-600 text-white py-2 rounded">Generate</button>
+        <button type="button" onclick="closeModal('invModal')" class="w-full border py-2 rounded">Cancel</button></form></div>`;
+      document.body.appendChild(modal);
+    }
+    function createInvoice(e) {
+      e.preventDefault();
+      const custId = document.getElementById('invCustomerSelect').value;
+      const total = parseFloat(document.getElementById('invTotal').value);
+      const due = document.getElementById('invDue').value;
+      const recurring = document.getElementById('invRecurring').checked;
+      const cust = customers.find(c=>c.id===custId) || { name:'Walk-in Customer' };
+      const inv = { id: Date.now().toString(), customer:cust.name, total, due, status:'Pending', recurring, items:[] };
+      invoices.push(inv);
+      if (custId !== 'new' && cust) { cust.balance += total; cust.invoices.push(inv.id); }
+      saveAll(); closeModal('invModal'); navigateTo('invoices');
+      addNotification('Invoice Created', `Invoice for ${cust.name} created.`);
+    }
+
+    // ---------- CUSTOMERS ----------
+    function customersHTML() {
+      return `<div class="flex justify-between items-center mb-4"><h2 class="text-2xl font-bold">Customers</h2><button onclick="openAddCustomerModal()" class="bg-green-600 text-white px-4 py-2 rounded-lg"><i class="fa-solid fa-plus"></i> Add</button></div>
+      <div class="bg-white rounded-xl shadow overflow-hidden"><table class="w-full text-sm"><thead class="bg-gray-50"><tr><th class="p-3 text-left">Name</th><th class="p-3 text-left">Balance</th><th class="p-3 text-left">Risk</th><th class="p-3">Invoices</th></tr></thead>
+      <tbody>${customers.map(c => `<tr class="border-t"><td class="p-3">${c.name}</td><td class="p-3">K ${c.balance}</td><td class="p-3"><span class="px-2 py-1 rounded-full text-xs ${c.risk==='high'?'bg-red-100 text-red-700':'bg-green-100 text-green-700'}">${c.risk}</span></td><td class="p-3">${c.invoices.length}</td></tr>`).join('') || '<tr><td colspan="4" class="p-4 text-center text-gray-400">No customers yet.</td></tr>'}</tbody></table></div>`;
+    }
+    function openAddCustomerModal() {
+      const modal = document.createElement('div'); modal.id='custModal'; modal.className='fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4';
+      modal.innerHTML = `<div class="bg-white rounded-2xl max-w-md w-full p-6"><h3>Add Customer</h3><form onsubmit="addCustomer(event)"><input id="custName" placeholder="Name" class="w-full border p-2 mb-2" required/><input id="custPhone" placeholder="Phone" class="w-full border p-2 mb-2"/><input id="custEmail" placeholder="Email" class="w-full border p-2 mb-2"/><button class="bg-green-600 text-white w-full py-2 rounded">Save</button></form></div>`;
+      document.body.appendChild(modal);
+    }
+    function addCustomer(e) {
+      e.preventDefault();
+      const name = document.getElementById('custName').value;
+      const phone = document.getElementById('custPhone').value;
+      const email = document.getElementById('custEmail').value;
+      customers.push({ id: Date.now().toString(), name, phone, email, balance:0, invoices:[], risk:'low' });
+      saveAll(); closeModal('custModal'); navigateTo('customers');
+    }
+
+    // ---------- SUPPLIERS ----------
+    function suppliersHTML() {
+      return `<div class="flex justify-between items-center mb-4"><h2 class="text-2xl font-bold">Suppliers</h2><button onclick="openAddSupplierModal()" class="bg-green-600 text-white px-4 py-2 rounded-lg"><i class="fa-solid fa-plus"></i> Add</button></div>
+      <div class="bg-white rounded-xl shadow p-4"><table class="w-full text-sm"><thead><tr><th>Name</th><th>Outstanding</th><th>Products</th></tr></thead><tbody>${suppliers.map(s=>`<tr><td>${s.name}</td><td>K ${s.outstanding}</td><td>${s.products.join(', ')}</td></tr>`).join('')}</tbody></table></div>`;
+    }
+    function openAddSupplierModal() {
+      const modal = document.createElement('div'); modal.id='supModal'; modal.className='fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4';
+      modal.innerHTML = `<div class="bg-white rounded-2xl max-w-md w-full p-6"><h3>Add Supplier</h3><form onsubmit="addSupplier(event)"><input id="supName" placeholder="Name" class="w-full border p-2 mb-2" required/><input id="supOutstanding" type="number" placeholder="Outstanding amount" class="w-full border p-2 mb-2"/><button class="bg-green-600 text-white w-full py-2 rounded">Save</button></form></div>`;
+      document.body.appendChild(modal);
+    }
+    function addSupplier(e) {
+      e.preventDefault();
+      const name = document.getElementById('supName').value;
+      const outstanding = parseFloat(document.getElementById('supOutstanding').value) || 0;
+      suppliers.push({ id: Date.now().toString(), name, outstanding, products:[] });
+      saveAll(); closeModal('supModal'); navigateTo('suppliers');
+    }
+
+    // ---------- INVENTORY ----------
+    function inventoryHTML() {
+      return `<div class="flex justify-between items-center mb-4"><h2 class="text-2xl font-bold">Inventory</h2><button onclick="openAddProductModal()" class="bg-green-600 text-white px-4 py-2 rounded-lg"><i class="fa-solid fa-plus"></i> Add Product</button></div>
+      <div class="bg-white rounded-xl shadow p-4"><table class="w-full text-sm"><thead><tr><th>Product</th><th>Barcode</th><th>Stock</th><th>Cost</th><th>Price</th><th>Profit</th></tr></thead><tbody>${products.map(p=>`<tr class="${p.stock<5?'bg-red-50':''}"><td>${p.name}</td><td>${p.barcode}</td><td>${p.stock}${p.stock<5?' <span class="text-red-500">⚠️ Low</span>':''}</td><td>K ${p.cost}</td><td>K ${p.sellingPrice}</td><td>K ${(p.sellingPrice-p.cost).toFixed(2)}</td></tr>`).join('')}</tbody></table></div>`;
+    }
+    function openAddProductModal() {
+      const modal = document.createElement('div'); modal.id='prodModal'; modal.className='fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4';
+      modal.innerHTML = `<div class="bg-white rounded-2xl max-w-md w-full p-6"><h3>Add Product</h3><form onsubmit="addProduct(event)"><input id="prodName" placeholder="Product name" class="w-full border p-2 mb-2" required/><input id="prodBarcode" placeholder="Barcode" class="w-full border p-2 mb-2"/><input id="prodStock" type="number" placeholder="Stock" class="w-full border p-2 mb-2"/><input id="prodCost" type="number" placeholder="Cost price" class="w-full border p-2 mb-2"/><input id="prodPrice" type="number" placeholder="Selling price" class="w-full border p-2 mb-2"/><button class="bg-green-600 text-white w-full py-2 rounded">Save</button></form></div>`;
+      document.body.appendChild(modal);
+    }
+    function addProduct(e) {
+      e.preventDefault();
+      const name = document.getElementById('prodName').value;
+      const barcode = document.getElementById('prodBarcode').value || ('AUTO'+Date.now());
+      const stock = parseInt(document.getElementById('prodStock').value) || 0;
+      const cost = parseFloat(document.getElementById('prodCost').value) || 0;
+      const price = parseFloat(document.getElementById('prodPrice').value) || 0;
+      products.push({ id: Date.now().toString(), name, barcode, stock, cost, sellingPrice: price });
+      saveAll(); closeModal('prodModal'); navigateTo('inventory');
+      if (stock < 5) addNotification('Low Inventory', `${name} stock is below 5 units.`, 'danger');
+    }
+
+    // ---------- CASH FLOW ----------
+    function cashFlowHTML() {
+      const avgInc = transactions.filter(t=>t.type==='income').reduce((s,t)=>s+t.amount,0)/30 || 0;
+      const avgExp = transactions.filter(t=>t.type==='expense').reduce((s,t)=>s+t.amount,0)/30 || 0;
+      return `<h2 class="text-2xl font-bold mb-4">Cash Flow Forecast</h2><div class="grid grid-cols-3 gap-4 mb-6">
+        <div class="bg-white p-4 rounded-xl shadow"><p>7-Day Net</p><p class="text-xl font-bold ${(avgInc-avgExp)*7>=0?'text-green-600':'text-red-600'}">K ${((avgInc-avgExp)*7).toFixed(2)}</p></div>
+        <div class="bg-white p-4 rounded-xl shadow"><p>30-Day Net</p><p class="text-xl font-bold">K ${((avgInc-avgExp)*30).toFixed(2)}</p></div>
+        <div class="bg-white p-4 rounded-xl shadow"><p>90-Day Net</p><p class="text-xl font-bold">K ${((avgInc-avgExp)*90).toFixed(2)}</p></div>
+      </div><canvas id="cfChart" height="150"></canvas>`;
+    }
+    function initCashFlowChart() {
+      const ctx = document.getElementById('cfChart')?.getContext('2d'); if(!ctx) return;
+      const avgInc = transactions.filter(t=>t.type==='income').reduce((s,t)=>s+t.amount,0)/30 || 0;
+      const avgExp = transactions.filter(t=>t.type==='expense').reduce((s,t)=>s+t.amount,0)/30 || 0;
+      new Chart(ctx, {type:'line', data:{labels:['Day 7','Day 30','Day 90'], datasets:[{label:'Net Cash', data:[(avgInc-avgExp)*7,(avgInc-avgExp)*30,(avgInc-avgExp)*90], borderColor:'#10B981'}]}});
+    }
+
+    // ---------- TAX CENTRE ----------
+    function taxHTML() {
+      const turnover = transactions.filter(t=>t.type==='income').reduce((s,t)=>s+t.amount,0);
+      const vat = turnover * 0.16;
+      return `<h2 class="text-2xl font-bold mb-4">Tax Centre (Zambia)</h2><div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-white p-4 rounded-xl shadow"><p>VAT (16%)</p><p class="text-2xl font-bold">K ${vat.toFixed(2)}</p><p class="text-sm">Due by 14th</p></div>
+        <div class="bg-white p-4 rounded-xl shadow"><p>PAYE</p><p class="text-2xl font-bold">K 1,200</p><p class="text-sm">Monthly</p></div>
+        <div class="bg-white p-4 rounded-xl shadow"><p>Turnover Tax</p><p class="text-2xl font-bold">K ${(turnover*0.04).toFixed(2)}</p></div>
+      </div><button onclick="addNotification('Tax Reminder','VAT return due in 7 days','warning')" class="mt-4 bg-yellow-100 text-yellow-800 px-4 py-2 rounded-lg">Set Tax Reminder</button>`;
+    }
+
+    // ---------- FINANCIAL HEALTH ----------
+    function healthHTML() {
+      const cash = transactions.filter(t=>t.type==='income').reduce((s,t)=>s+t.amount,0) - transactions.filter(t=>t.type==='expense').reduce((s,t)=>s+t.amount,0);
+      const score = Math.min(100, Math.max(0, Math.round(cash/100 + 50)));
+      return `<h2 class="text-2xl font-bold mb-4">Financial Health Score</h2><div class="bg-white p-6 rounded-xl shadow text-center"><div class="text-6xl font-extrabold ${score>70?'text-green-600':score>40?'text-yellow-500':'text-red-600'}">${score}</div><p>out of 100</p>
+        <div class="mt-4 text-left space-y-2"><div class="flex justify-between"><span>Liquidity</span><span>${cash>0?'Good':'Low'}</span></div><div class="flex justify-between"><span>Profitability</span><span>Moderate</span></div></div>
+        <div class="mt-4 bg-gray-100 p-3 rounded text-sm">AI recommends: Collect overdue invoices (K ${customers.reduce((s,c)=>s+c.balance,0)}) to improve cash flow.</div></div>`;
+    }
+
+    // ---------- REPORTS ----------
+    function reportsHTML() {
+      return `<h2 class="text-2xl font-bold mb-4">Reports</h2><div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="bg-white p-4 rounded-xl shadow"><h3 class="font-semibold mb-2">Income vs Expenses</h3><canvas id="reportChart" height="200"></canvas></div>
+        <div class="bg-white p-4 rounded-xl shadow"><h3 class="font-semibold mb-2">Expense Breakdown</h3>${getCategoryBreakdown().map(c=>`<div class="flex justify-between text-sm"><span>${c.cat}</span><span>K ${c.amount}</span></div>`).join('') || 'No data'}</div>
+      </div><button onclick="alert('Report exported as PDF (simulated)')" class="mt-4 bg-gray-200 px-4 py-2 rounded">Export PDF</button>`;
+    }
+    function getCategoryBreakdown() {
+      const map = {};
+      transactions.filter(t=>t.type==='expense').forEach(t=>{ map[t.category] = (map[t.category]||0) + t.amount; });
+      return Object.entries(map).map(([cat, amount]) => ({ cat, amount }));
+    }
+    function initReportChart() {
+      const ctx = document.getElementById('reportChart')?.getContext('2d'); if(!ctx) return;
+      const inc = transactions.filter(t=>t.type==='income').reduce((s,t)=>s+t.amount,0);
+      const exp = transactions.filter(t=>t.type==='expense').reduce((s,t)=>s+t.amount,0);
+      new Chart(ctx, {type:'pie', data:{labels:['Income','Expenses'], datasets:[{data:[inc, exp], backgroundColor:['#10B981','#EF4444']}]}});
+    }
+
+    // ---------- SETTINGS ----------
+    function settingsHTML() {
+      return `<h2 class="text-2xl font-bold mb-4">Settings</h2><div class="bg-white p-6 rounded-xl shadow max-w-lg">
+        <form onsubmit="saveSettings(event)" class="space-y-4"><div><label>Business Name</label><input id="setBizName" value="${settings.businessName}" class="w-full border rounded p-2"/></div>
+        <div><label>Currency</label><select id="setCurrency" class="w-full border rounded p-2"><option ${settings.currency==='ZMW'?'selected':''}>ZMW</option><option ${settings.currency==='USD'?'selected':''}>USD</option></select></div>
+        <button class="bg-green-600 text-white px-4 py-2 rounded">Save</button></form></div>`;
+    }
+    function saveSettings(e) { e.preventDefault(); settings.businessName = document.getElementById('setBizName').value; settings.currency = document.getElementById('setCurrency').value; saveAll(); alert('Settings saved!'); }
+
+    // ---------- NOTIFICATIONS ----------
+    function notificationsHTML() {
+      return `<h2 class="text-2xl font-bold mb-4">Notifications</h2><div class="space-y-3">${notifications.map(n=>`<div class="bg-white p-3 rounded shadow flex items-center gap-3 ${n.read?'opacity-60':''}"><i class="fa-solid ${n.type==='warning'?'fa-triangle-exclamation text-yellow-500':n.type==='danger'?'fa-circle-exclamation text-red-500':'fa-info-circle text-blue-500'}"></i><div><p class="font-medium">${n.title}</p><p class="text-sm text-gray-600">${n.text}</p></div></div>`).join('') || '<p>No notifications</p>'}</div>`;
+    }
+
+    // ---------- ADMIN ----------
+    function adminHTML() {
+      return `<h2 class="text-2xl font-bold mb-4">Admin Portal</h2><div class="bg-white p-4 rounded-xl shadow"><p>Total businesses: 1</p><p>Active users: 1</p><p>AI queries this month: 10</p></div>`;
+    }
+
+    // ---------- SAMPLE DATA ----------
+    function generateSampleData() {
+      transactions = [
+        {id:'t1',type:'income',description:'Daily sales',amount:850,date:new Date().toISOString().split('T')[0],category:'Sales'},
+        {id:'t2',type:'expense',description:'Fuel (Kobil)',amount:200,date:new Date().toISOString().split('T')[0],category:'Fuel'},
+        {id:'t3',type:'income',description:'Customer payment',amount:1200,date:new Date(Date.now()-86400000).toISOString().split('T')[0],category:'Sales'},
+        {id:'t4',type:'expense',description:'Internet bill',amount:300,date:new Date(Date.now()-86400000).toISOString().split('T')[0],category:'Internet'}
+      ];
+      invoices = [
+        {id:'inv1', customer:'Lusaka Cafe', total:850, due:'2025-06-30', status:'Pending', recurring:false, items:[]},
+        {id:'inv2', customer:'Mwila Graphics', total:1200, due:'2025-07-10', status:'Overdue', recurring:false, items:[]}
+      ];
+      customers = [
+        {id:'c1', name:'Lusaka Cafe', phone:'+260977123456', email:'cafe@example.com', balance:850, invoices:['inv1'], risk:'low'},
+        {id:'c2', name:'Mwila Graphics', phone:'+260966654321', email:'graphics@example.com', balance:1200, invoices:['inv2'], risk:'high'}
+      ];
+      suppliers = [
+        {id:'s1', name:'National Milling', outstanding:500, products:['Maize']},
+        {id:'s2', name:'Zamtel', outstanding:300, products:['Internet']}
+      ];
+      products = [
+        {id:'p1', name:'Maize Meal (25kg)', barcode:'ZM001', stock:20, cost:120, sellingPrice:180},
+        {id:'p2', name:'Cooking Oil (2L)', barcode:'ZM002', stock:5, cost:85, sellingPrice:120}
+      ];
+      notifications = [
+        {id:'n1', title:'Invoice Due', text:'Lusaka Cafe payment due on 30 June', type:'warning', read:false, date:new Date().toISOString()},
+        {id:'n2', title:'Low Inventory', text:'Cooking Oil stock below 10 units', type:'danger', read:false, date:new Date().toISOString()}
+      ];
+      settings = { businessName:'Lusaka Corner Shop', currency:'ZMW' };
+      saveAll();
+    }
+
+    // ---------- INIT ----------
+    window.addEventListener('load', () => {
+      if (currentUser) {
+        showApp();
+        if (transactions.length === 0) generateSampleData();
+      } else {
+        document.getElementById('landing').classList.remove('hidden');
+        document.getElementById('app').classList.add('hidden');
+      }
+      // Expose functions to global scope for onclick
+      window.openAuthModal = openAuthModal;
+      window.closeAuthModal = closeAuthModal;
+      window.demoLogin = demoLogin;
+      window.toggleSidebar = toggleSidebar;
+      window.openAddTransactionModal = openAddTransactionModal;
+      window.addTransaction = addTransaction;
+      window.deleteTransaction = deleteTransaction;
+      window.simulateOCR = simulateOCR;
+      window.saveFromOCR = saveFromOCR;
+      window.simulateMMImport = simulateMMImport;
+      window.sendChat = sendChat;
+      window.openCreateInvoiceModal = openCreateInvoiceModal;
+      window.createInvoice = createInvoice;
+      window.openAddCustomerModal = openAddCustomerModal;
+      window.addCustomer = addCustomer;
+      window.openAddSupplierModal = openAddSupplierModal;
+      window.addSupplier = addSupplier;
+      window.openAddProductModal = openAddProductModal;
+      window.addProduct = addProduct;
+      window.saveSettings = saveSettings;
+    });
+  </script>
+</body>
+</html>
